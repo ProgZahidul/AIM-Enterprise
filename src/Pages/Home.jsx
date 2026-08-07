@@ -1,0 +1,23 @@
+import About from "../component/About";
+import Contact from "../component/Contact";
+import Hero from "../component/Hero";
+import Projects from "../component/Projects";
+import Services from "../component/Services";
+import Testimonials from "../component/Testimonials";
+import WhyChooseUs from "../component/WhyChoose";
+
+const Home = () => {
+  return (
+    <div className="mx-auto max-w-7xl px-5 py-16">
+        <Hero/>
+        <About/>
+        <Services/>
+        <WhyChooseUs/>
+        <Testimonials/>
+        <Projects/>
+        <Contact/>
+    </div>
+  );
+};
+
+export default Home;
