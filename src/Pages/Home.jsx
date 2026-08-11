@@ -3,6 +3,7 @@ import Contact from "../component/Contact";
 import Hero from "../component/Hero";
 import Projects from "../component/Projects";
 import Services from "../component/Services";
+import Team from "../component/Team";
 import Testimonials from "../component/Testimonials";
 import WhyChooseUs from "../component/WhyChoose";
 
@@ -13,8 +14,9 @@ const Home = () => {
         <About/>
         <Services/>
         <WhyChooseUs/>
-        <Testimonials/>
+        {/* <Testimonials/> */}
         <Projects/>
+        <Team/>
         <Contact/>
     </div>
   );

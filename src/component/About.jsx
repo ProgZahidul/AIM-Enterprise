@@ -20,46 +20,48 @@ const About = () => {
           />
 
           <div className="absolute -bottom-8 -right-5 rounded-xl bg-blue-500 px-8 py-6 text-white shadow-2xl">
-            <h2 className="text-4xl font-bold">25+</h2>
+            <h2 className="text-4xl font-bold">6+</h2>
             <p className="mt-1 text-sm uppercase tracking-wider">
               Years Experience
             </p>
           </div>
         </div>
 
-        {/* Content */}
-        <div>
-          <span className="font-semibold uppercase tracking-[0.2em] text-blue-500">
-            About Us
-          </span>
+       
+{/* Content */}
+<div>
+  <span className="font-semibold uppercase tracking-[0.2em] text-blue-500">
+    About AIM ENTERPRISE
+  </span>
 
-          <h2 className="mt-4 text-4xl font-bold leading-tight text-gray-900 lg:text-5xl">
-            We Build Strong Foundations
-            <br />
-            For Your Future
-          </h2>
+  <h2 className="mt-4 text-4xl font-bold leading-tight text-gray-900 lg:text-5xl">
+    Engineering Excellence
+    <br />
+    With Quality & Integrity
+  </h2>
 
-          <p className="mt-6 text-lg leading-8 text-gray-600">
-            We specialize in residential, commercial, and industrial
-            construction projects. Our experienced engineers and builders are
-            committed to delivering exceptional quality, innovative solutions,
-            and reliable service on every project.
-          </p>
+  <p className="mt-6 text-lg leading-8 text-gray-600">
+    AIM ENTERPRISE is a specialized engineering company established in
+    Bangladesh in 2021, providing professional engineering, construction,
+    and supply services to national and international organizations. We
+    are committed to delivering quality solutions through technical
+    expertise, innovation, reliability, and attention to detail.
+  </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {features.map((item) => (
-              <div key={item} className="flex items-center gap-3">
-                <FaCheckCircle className="text-xl text-blue-500" />
-                <span className="font-medium text-gray-700">{item}</span>
-              </div>
-            ))}
-          </div>
-
-          <button className="mt-10 rounded-lg bg-blue-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600">
-            Learn More
-          </button>
-        </div>
+  <div className="mt-8 grid gap-4 sm:grid-cols-2">
+    {features.map((item) => (
+      <div key={item} className="flex items-center gap-3">
+        <FaCheckCircle className="text-xl text-blue-500" />
+        <span className="font-medium text-gray-700">{item}</span>
       </div>
+    ))}
+  </div>
+
+ 
+</div>
+</div>
+
+      
     </section>
   );
 };

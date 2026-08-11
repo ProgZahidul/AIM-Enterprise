@@ -42,15 +42,12 @@ const WhyChooseUs = () => {
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8">
         {/* Left Content */}
         <div>
+          
           <span className="font-semibold uppercase tracking-[0.2em] text-blue-500">
             Why Choose Us
           </span>
 
-          <h2 className="mt-4 text-4xl font-bold leading-tight text-gray-900 lg:text-5xl">
-            Building Excellence
-            <br />
-            With Every Project
-          </h2>
+         
 
           <p className="mt-6 text-lg leading-8 text-gray-600">
             From planning to completion, we deliver reliable construction
@@ -58,7 +55,7 @@ const WhyChooseUs = () => {
             Our team is committed to turning your vision into reality.
           </p>
 
-          <button className="mt-10 rounded-lg bg-blue-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600">
+          <button className="mt-10 rounded-lg bg-orange-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600">
             Discover More
           </button>
         </div>

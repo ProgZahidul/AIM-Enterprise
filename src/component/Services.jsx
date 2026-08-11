@@ -18,16 +18,16 @@ const services = [
   {
     id: 2,
     icon: <FaHardHat />,
-    title: "Architecture Design",
+    title: "Road and Bridge Construction",
     description:
-      "Creative architectural planning with functional and innovative design solutions.",
+      "Reliable road and bridge construction services focused on quality, safety, durability, and timely project completion.",
   },
   {
     id: 3,
     icon: <FaHammer />,
-    title: "Renovation",
+    title: "Renovation & Maintenance",
     description:
-      "Transform existing spaces with expert renovation and remodeling services.",
+      "Professional renovation, remodeling, repair, and maintenance services to improve, restore, and maintain properties.",
   },
   {
     id: 4,
@@ -38,10 +38,10 @@ const services = [
   },
   {
     id: 5,
-    icon: <FaTools />,
-    title: "Maintenance",
+    icon: <FaDraftingCompass />,
+    title: "Multi-Purpose Supply & Procurement",
     description:
-      "Reliable maintenance services to keep your property safe and efficient.",
+      "Reliable procurement and supply of IT equipment, construction materials, medical supplies, office essentials, and various products for businesses and organizations.",
   },
   {
     id: 6,
@@ -65,16 +65,15 @@ const Services = () => {
             Our Services
           </span>
 
-          <h2 className="mt-4 text-4xl font-bold text-gray-900 lg:text-5xl">
-            Construction Services
-            <br />
-            Tailored For Every Project
-          </h2>
+          
 
-          <p className="mt-6 text-lg text-gray-600">
-            We deliver complete construction solutions with quality,
-            innovation, and customer satisfaction at every stage.
-          </p>
+
+<p className="mt-6 text-lg text-gray-600">
+  We provide reliable engineering, construction, contracting, and supply
+  solutions with a strong commitment to quality, integrity, innovation,
+  and timely project delivery.
+</p>
+
         </div>
 
         {/* Cards */}
@@ -82,7 +81,7 @@ const Services = () => {
           {services.map((service) => (
             <div
               key={service.id}
-              className="group rounded-2xl bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-blue-500 hover:shadow-xl"
+              className="group rounded-2xl bg-white p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:bg-orange-500 hover:shadow-xl"
             >
               <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-xl bg-orange-100 text-3xl text-blue-500 transition group-hover:bg-white group-hover:text-blue-500">
                 {service.icon}
@@ -96,9 +95,7 @@ const Services = () => {
                 {service.description}
               </p>
 
-              <button className="mt-8 font-semibold text-blue-500 transition group-hover:text-white">
-                Learn More →
-              </button>
+              
             </div>
           ))}
         </div>

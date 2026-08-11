@@ -18,46 +18,44 @@ const Hero = () => {
       {/* Content */}
       <div className="relative mx-auto flex min-h-[calc(100vh-80px)] max-w-7xl items-center px-5 lg:px-8">
         <div className="max-w-3xl text-white">
-          <span className="mb-5 inline-block rounded-full border border-blue4-400 px-4 py-2 text-sm font-semibold tracking-widest uppercase text-blue-400">
-            Trusted Construction Company
-          </span>
+          <span className="mb-5 inline-block rounded-full border border-orange-400 px-4 py-2 text-sm font-semibold tracking-widest uppercase text-orange-400">
+  <span className="block">
+    First-Class Government Contractor & Supplier Company
+  </span>
+
+  <span className="mt-2 block text-center">
+    Index No. D-392 (Army)
+  </span>
+</span>
+          
+          
 
           <h1 className="text-5xl font-extrabold leading-tight md:text-6xl lg:text-7xl">
-            Building Your
-            <br />
-            <span className="text-blue-500">
-              Dream Future
-            </span>
-          </h1>
+  Quality. Trust.
+  <br />
+  <span className="text-orange-500">
+    Excellence.
+  </span>
+</h1>
 
           <p className="mt-8 max-w-xl text-lg leading-8 text-gray-300">
-            We design, build, and deliver high-quality residential,
-            commercial, and industrial projects with precision,
-            innovation, and excellence.
+           We provide reliable construction, contracting, and supply services for government, commercial, and industrial projects, delivering quality, efficiency, and excellence in every assignment.
+
           </p>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <button className="flex items-center justify-center gap-3 rounded-lg bg-blue-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600">
-              Get Started
-              <FaArrowRight />
-            </button>
-
-            <button className="rounded-lg border border-white px-8 py-4 font-semibold text-white transition hover:bg-white hover:text-black">
-              Learn More
-            </button>
-          </div>
+          
 
           {/* Stats */}
           <div className="mt-16 grid max-w-xl grid-cols-3 gap-8">
             <div>
-              <h2 className="text-3xl font-bold">25+</h2>
+              <h2 className="text-3xl font-bold">6+</h2>
               <p className="mt-2 text-gray-300">
                 Years Experience
               </p>
             </div>
 
             <div>
-              <h2 className="text-3xl font-bold">850+</h2>
+              <h2 className="text-3xl font-bold">40+</h2>
               <p className="mt-2 text-gray-300">
                 Projects Done
               </p>

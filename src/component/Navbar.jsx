@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
+import AIMLogo from "../assets/AIMLogo.svg";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -17,16 +18,22 @@ const Navbar = () => {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
         {/* Logo */}
         <a href="/" className="flex items-center gap-2">
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-500 text-xl font-bold text-white">
-            C
-          </div>
+
+
+<div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full">
+  <img
+    src={AIMLogo}
+    alt="AIM Logo"
+    className="h-full w-full object-cover"
+  />
+</div>
 
           <div>
             <h2 className="text-xl font-bold text-gray-900">
-             <span className="text-blue-500">AIM </span>ENTERPRISE
+             <span className="text-orange-500">AIM </span>ENTERPRISE
             </h2>
             <p className="-mt-1 text-xs tracking-widest text-gray-500">
-              CONSTRUCTION COMPANY
+              Your Co-Operation Our Success
             </p>
           </div>
         </a>
@@ -37,7 +44,7 @@ const Navbar = () => {
             <a
               key={link.name}
               href={link.path}
-              className="relative font-medium text-gray-700 transition hover:text-blue-500 after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-blue-500 after:transition-all hover:after:w-full"
+              className="relative font-medium text-gray-700 transition hover:text-blue-500 after:absolute after:left-0 after:-bottom-1 after:h-0.5 after:w-0 after:bg-orange-500 after:transition-all hover:after:w-full"
             >
               {link.name}
             </a>
@@ -46,7 +53,7 @@ const Navbar = () => {
 
         {/* CTA Button */}
         <div className="hidden lg:block">
-          <button className="rounded-lg bg-blue-500 px-6 py-3 font-semibold text-white transition hover:bg-orange-600">
+          <button className="rounded-lg bg-orange-500 px-6 py-3 font-semibold text-white transition hover:bg-orange-600">
             Get Quote
           </button>
         </div>
@@ -78,7 +85,7 @@ const Navbar = () => {
             </a>
           ))}
 
-          <button className="mt-4 w-full rounded-lg bg-blue-500 py-3 font-semibold text-white transition hover:bg-orange-600">
+          <button className="mt-4 w-full rounded-lg bg-orange-500 py-3 font-semibold text-white transition hover:bg-orange-600">
             Get Quote
           </button>
         </div>
