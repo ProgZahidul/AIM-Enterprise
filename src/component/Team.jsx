@@ -5,24 +5,24 @@ import {
 } from "react-icons/fa";
 
 // Team Images
-import mdImage from "../assets/team/md.jpg";
+import proprietorImage from "../assets/team/proprietor.jpg";
 import engineerImage from "../assets/team/engineer.jpg";
 import projectManagerImage from "../assets/team/project-manager.jpg";
-import technicalManagerImage from "../assets/team/technical-manager.jpg";
+import projectengineerImage from "../assets/team/projectengineer.jpg";
 
 const team = [
   {
     id: 1,
-    name: "Your Name",
-    designation: "Managing Director",
-    image: mdImage,
+    name: "MD. Abdul Baset (Milon)",
+    designation: "Proprietor",
+    image: proprietorImage,
     linkedin: "#",
     email: "mailto:bdaimenterprise@gmail.com",
     phone: "tel:+8801716058965",
   },
   {
     id: 2,
-    name: "Engineer Name",
+    name: "Md. Nazmul Huda Bhuiyan",
     designation: "Chief Engineer",
     image: engineerImage,
     linkedin: "#",
@@ -31,7 +31,7 @@ const team = [
   },
   {
     id: 3,
-    name: "Manager Name",
+    name: "Biplab Kumar",
     designation: "Project Manager",
     image: projectManagerImage,
     linkedin: "#",
@@ -40,9 +40,9 @@ const team = [
   },
   {
     id: 4,
-    name: "Team Member",
-    designation: "Technical Manager",
-    image: technicalManagerImage,
+    name: "Sayed Zahidul Hoque",
+    designation: "Project Engineer",
+    image: projectengineerImage,
     linkedin: "#",
     email: "mailto:bdaimenterprise@gmail.com",
     phone: "tel:+8801711258615",

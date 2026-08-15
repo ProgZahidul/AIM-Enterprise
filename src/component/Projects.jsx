@@ -234,11 +234,11 @@ const Projects = () => {
           </div>
 
           {/* View All */}
-          <div className="mt-14 text-center">
+          {/* <div className="mt-14 text-center">
             <button className="rounded-lg bg-orange-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600">
               View All Projects
             </button>
-          </div>
+          </div> */}
         </div>
       </section>
 
