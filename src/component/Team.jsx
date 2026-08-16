@@ -1,7 +1,7 @@
 import {
   FaLinkedinIn,
   FaEnvelope,
-  FaPhoneAlt,
+  FaWhatsapp,
 } from "react-icons/fa";
 
 // Team Images
@@ -10,6 +10,7 @@ import engineerImage from "../assets/team/engineer.jpg";
 import projectManagerImage from "../assets/team/project-manager.jpg";
 import projectengineerImage from "../assets/team/projectengineer.jpg";
 
+// Team Members
 const team = [
   {
     id: 1,
@@ -17,8 +18,8 @@ const team = [
     designation: "Proprietor",
     image: proprietorImage,
     linkedin: "#",
-    email: "mailto:bdaimenterprise@gmail.com",
-    phone: "tel:+8801716058965",
+    email: "bdaimenterprise@gmail.com",
+    phone: "+8801716058965",
   },
   {
     id: 2,
@@ -26,8 +27,8 @@ const team = [
     designation: "Chief Engineer",
     image: engineerImage,
     linkedin: "#",
-    email: "mailto:bdaimenterprise@gmail.com",
-    phone: "tel:+8801711258615",
+    email: "bdaimenterprise@gmail.com",
+    phone: "+8801711258615",
   },
   {
     id: 3,
@@ -35,26 +36,42 @@ const team = [
     designation: "Project Manager",
     image: projectManagerImage,
     linkedin: "#",
-    email: "mailto:bdaimenterprise@gmail.com",
-    phone: "tel:+8801716058965",
+    email: "bdaimenterprise@gmail.com",
+    phone: "+8801716058965",
   },
   {
     id: 4,
     name: "Sayed Zahidul Hoque",
     designation: "Project Engineer",
     image: projectengineerImage,
-    linkedin: "#",
-    email: "mailto:bdaimenterprise@gmail.com",
-    phone: "tel:+8801711258615",
+    linkedin: "https://www.linkedin.com/in/prog-zahidul",
+    email: "progzahidul@gmail.com",
+    phone: "+8801685866059",
   },
 ];
 
 const Team = () => {
+  // Gmail compose URL
+  const getGmailLink = (email) => {
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      email
+    )}`;
+  };
+
+  // WhatsApp URL
+  const getWhatsAppLink = (phone) => {
+    const cleanPhone = phone.replace(/\D/g, "");
+
+    return `https://wa.me/${cleanPhone}`;
+  };
+
   return (
     <section id="team" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
 
-        {/* Section Heading */}
+        {/* =========================
+            SECTION HEADING
+        ========================== */}
         <div className="mx-auto max-w-3xl text-center">
           <span className="font-semibold uppercase tracking-[0.2em] text-blue-500">
             Our Team
@@ -73,14 +90,19 @@ const Team = () => {
           </p>
         </div>
 
-        {/* Team Members */}
+        {/* =========================
+            TEAM MEMBERS
+        ========================== */}
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member) => (
             <div
               key={member.id}
               className="group overflow-hidden rounded-2xl bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
             >
-              {/* Image */}
+
+              {/* =========================
+                  IMAGE
+              ========================== */}
               <div className="relative overflow-hidden">
                 <img
                   src={member.image}
@@ -88,38 +110,114 @@ const Team = () => {
                   className="h-80 w-full object-cover transition duration-500 group-hover:scale-105"
                 />
 
-                {/* Social Icons */}
-                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-3 opacity-0 transition duration-300 group-hover:opacity-100">
+                {/* =========================
+                    SOCIAL ICONS
+                ========================== */}
+                <div
+                  className="
+                    absolute
+                    bottom-4
+                    left-0
+                    right-0
+                    z-20
+                    flex
+                    justify-center
+                    gap-3
+                    opacity-0
+                    transition
+                    duration-300
+                    group-hover:opacity-100
+                  "
+                >
+
+                  {/* LinkedIn */}
+                  {member.linkedin !== "#" && (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="
+                        flex
+                        h-11
+                        w-11
+                        items-center
+                        justify-center
+                        rounded-full
+                        bg-blue-600
+                        text-white
+                        shadow-lg
+                        transition
+                        duration-300
+                        hover:scale-110
+                        hover:bg-blue-800
+                      "
+                      aria-label={`LinkedIn - ${member.name}`}
+                      title="LinkedIn"
+                    >
+                      <FaLinkedinIn size={18} />
+                    </a>
+                  )}
+
+                  {/* Gmail */}
                   <a
-                    href={member.linkedin}
+                    href={getGmailLink(member.email)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white transition hover:bg-blue-700"
-                    aria-label={`${member.name} LinkedIn`}
+                    className="
+                      flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-red-500
+                      text-white
+                      shadow-lg
+                      transition
+                      duration-300
+                      hover:scale-110
+                      hover:bg-red-700
+                    "
+                    aria-label={`Email - ${member.name}`}
+                    title="Send Email"
                   >
-                    <FaLinkedinIn />
+                    <FaEnvelope size={18} />
                   </a>
 
+                  {/* WhatsApp */}
                   <a
-                    href={member.email}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white transition hover:bg-orange-500"
-                    aria-label={`Email ${member.name}`}
+                    href={getWhatsAppLink(member.phone)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="
+                      flex
+                      h-11
+                      w-11
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-green-500
+                      text-white
+                      shadow-lg
+                      transition
+                      duration-300
+                      hover:scale-110
+                      hover:bg-green-600
+                    "
+                    aria-label={`WhatsApp - ${member.name}`}
+                    title="WhatsApp"
                   >
-                    <FaEnvelope />
+                    <FaWhatsapp size={20} />
                   </a>
 
-                  <a
-                    href={member.phone}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white transition hover:bg-orange-500"
-                    aria-label={`Call ${member.name}`}
-                  >
-                    <FaPhoneAlt />
-                  </a>
                 </div>
               </div>
 
-              {/* Information */}
+              {/* =========================
+                  MEMBER INFORMATION
+              ========================== */}
               <div className="p-6 text-center">
+
                 <h3 className="text-xl font-bold text-gray-900">
                   {member.name}
                 </h3>
@@ -127,6 +225,7 @@ const Team = () => {
                 <p className="mt-2 font-medium text-blue-500">
                   {member.designation}
                 </p>
+
               </div>
             </div>
           ))}
@@ -138,4 +237,3 @@ const Team = () => {
 };
 
 export default Team;
-
