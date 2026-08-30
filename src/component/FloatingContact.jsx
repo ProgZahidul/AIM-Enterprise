@@ -10,16 +10,8 @@ import {
 
 const FloatingContact = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("chat");
+  const [activeTab, setActiveTab] = useState("whatsapp");
   const [message, setMessage] = useState("");
-
-  // Chat messages
-  const [messages, setMessages] = useState([
-    {
-      sender: "bot",
-      text: "Hello! 👋 Welcome to AIM ENTERPRISE. How can we help you today?",
-    },
-  ]);
 
   // =====================================================
   // WHATSAPP SETTINGS
@@ -27,16 +19,35 @@ const FloatingContact = () => {
 
   const phoneNumber = "8801685866059";
 
-  const whatsappMessage =
+  const defaultWhatsappMessage =
     "Hello, I would like to know more about AIM ENTERPRISE.";
 
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-    whatsappMessage
-  )}`;
+  // =====================================================
+  // OPEN WHATSAPP
+  // =====================================================
+
+  const openWhatsApp = (customMessage = message) => {
+    const finalMessage =
+      customMessage.trim() || defaultWhatsappMessage;
+
+    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+      finalMessage
+    )}`;
+
+    // Open WhatsApp in the same tab
+    window.location.href = url;
+  };
 
   // =====================================================
   // CHATBOT RESPONSES
   // =====================================================
+
+  const [messages, setMessages] = useState([
+    {
+      sender: "bot",
+      text: "Hello! 👋 Welcome to AIM ENTERPRISE. How can we help you today?",
+    },
+  ]);
 
   const getBotResponse = (text) => {
     const input = text.toLowerCase();
@@ -69,7 +80,7 @@ const FloatingContact = () => {
       input.includes("price") ||
       input.includes("cost")
     ) {
-      return "For a quotation, please share your project requirements with our team. You can also contact us directly through WhatsApp.";
+      return "For a quotation, please share your project requirements with our team. You can contact us directly through WhatsApp.";
     }
 
     if (
@@ -98,7 +109,7 @@ const FloatingContact = () => {
   };
 
   // =====================================================
-  // SEND CHAT MESSAGE
+  // AI CHAT SEND
   // =====================================================
 
   const handleSend = () => {
@@ -132,27 +143,72 @@ const FloatingContact = () => {
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter") {
-      handleSend();
+      e.preventDefault();
+
+      if (activeTab === "chat") {
+        handleSend();
+      } else {
+        openWhatsApp();
+      }
     }
+  };
+
+  // =====================================================
+  // OPEN CONTACT POPUP
+  // =====================================================
+
+  const openContactPopup = (tab) => {
+    setActiveTab(tab);
+    setIsOpen(true);
   };
 
   return (
     <>
-      {/* =================================================
-          CHAT WINDOW
-      ================================================= */}
+      {/* =====================================================
+          CONTACT POPUP
+      ===================================================== */}
 
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-[100] w-[calc(100%-32px)] max-w-[380px] overflow-hidden rounded-2xl bg-white shadow-2xl">
-
+        <div
+          className="
+            fixed
+            bottom-5
+            right-5
+            z-[100]
+            w-[calc(100%-40px)]
+            max-w-[390px]
+            overflow-hidden
+            rounded-2xl
+            bg-white
+            shadow-2xl
+            ring-1
+            ring-black/5
+          "
+        >
           {/* HEADER */}
 
           <div className="flex items-center justify-between bg-orange-500 px-5 py-4 text-white">
 
             <div className="flex items-center gap-3">
 
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-orange-500">
-                <FaRobot />
+              <div
+                className="
+                  flex
+                  h-11
+                  w-11
+                  items-center
+                  justify-center
+                  rounded-full
+                  bg-white
+                  text-orange-500
+                  shadow
+                "
+              >
+                {activeTab === "whatsapp" ? (
+                  <FaWhatsapp className="text-2xl text-green-500" />
+                ) : (
+                  <FaRobot className="text-xl" />
+                )}
               </div>
 
               <div>
@@ -161,24 +217,28 @@ const FloatingContact = () => {
                 </h3>
 
                 <p className="text-xs text-orange-100">
-                  Customer Support
+                  {activeTab === "whatsapp"
+                    ? "WhatsApp Support"
+                    : "Customer Support"}
                 </p>
               </div>
-
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="rounded-full p-2 transition hover:bg-orange-600"
+              aria-label="Close contact"
+              className="
+                rounded-full
+                p-2
+                transition
+                hover:bg-orange-600
+              "
             >
               <FaTimes />
             </button>
-
           </div>
 
-          {/* =================================================
-              TABS
-          ================================================= */}
+          {/* TABS */}
 
           <div className="flex border-b bg-white">
 
@@ -186,11 +246,22 @@ const FloatingContact = () => {
 
             <button
               onClick={() => setActiveTab("chat")}
-              className={`flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold transition ${
-                activeTab === "chat"
-                  ? "border-b-2 border-orange-500 text-orange-500"
-                  : "text-gray-500 hover:text-orange-500"
-              }`}
+              className={`
+                flex
+                flex-1
+                items-center
+                justify-center
+                gap-2
+                py-3
+                text-sm
+                font-semibold
+                transition
+                ${
+                  activeTab === "chat"
+                    ? "border-b-2 border-orange-500 text-orange-500"
+                    : "text-gray-500 hover:text-orange-500"
+                }
+              `}
             >
               <FaComments />
               AI Chat
@@ -200,26 +271,254 @@ const FloatingContact = () => {
 
             <button
               onClick={() => setActiveTab("whatsapp")}
-              className={`flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold transition ${
-                activeTab === "whatsapp"
-                  ? "border-b-2 border-green-500 text-green-500"
-                  : "text-gray-500 hover:text-green-500"
-              }`}
+              className={`
+                flex
+                flex-1
+                items-center
+                justify-center
+                gap-2
+                py-3
+                text-sm
+                font-semibold
+                transition
+                ${
+                  activeTab === "whatsapp"
+                    ? "border-b-2 border-green-500 text-green-500"
+                    : "text-gray-500 hover:text-green-500"
+                }
+              `}
             >
               <FaWhatsapp className="text-lg" />
               WhatsApp
             </button>
-
           </div>
 
-          {/* =================================================
+          {/* =====================================================
+              WHATSAPP TAB
+          ===================================================== */}
+
+          {activeTab === "whatsapp" && (
+            <div className="bg-[#efeae2]">
+
+              {/* WhatsApp Header */}
+
+              <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
+
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white">
+                  <FaWhatsapp className="text-xl text-green-600" />
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold">
+                    AIM ENTERPRISE
+                  </p>
+
+                  <p className="text-xs text-green-100">
+                    Typically replies instantly
+                  </p>
+                </div>
+
+              </div>
+
+              {/* Chat Area */}
+
+              <div
+                className="
+                  relative
+                  h-[320px]
+                  overflow-y-auto
+                  px-4
+                  py-5
+                "
+              >
+
+                <div className="mb-5 flex justify-center">
+                  <span className="rounded-md bg-white/80 px-3 py-1 text-[10px] text-gray-500 shadow-sm">
+                    TODAY
+                  </span>
+                </div>
+
+                <div className="mb-4 flex justify-start">
+
+                  <div
+                    className="
+                      relative
+                      max-w-[82%]
+                      rounded-lg
+                      rounded-tl-none
+                      bg-white
+                      px-4
+                      py-3
+                      text-sm
+                      text-gray-700
+                      shadow-sm
+                    "
+                  >
+                    <p>Hello! 👋</p>
+
+                    <p className="mt-1">
+                      Welcome to <b>AIM ENTERPRISE</b>.
+                    </p>
+
+                    <p className="mt-1">
+                      How can we help you today?
+                    </p>
+
+                    <div className="mt-1 text-right text-[10px] text-gray-400">
+                      Now
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Quick Options */}
+
+                <div className="mt-5 flex flex-col gap-2">
+
+                  <button
+                    onClick={() =>
+                      setMessage(
+                        "Hello, I need a quotation from AIM ENTERPRISE."
+                      )
+                    }
+                    className="
+                      w-fit
+                      rounded-full
+                      border
+                      border-green-500
+                      bg-white
+                      px-4
+                      py-2
+                      text-xs
+                      font-medium
+                      text-green-600
+                      transition
+                      hover:bg-green-50
+                    "
+                  >
+                    📋 I need a quotation
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      setMessage(
+                        "Hello, I would like to know about your services."
+                      )
+                    }
+                    className="
+                      w-fit
+                      rounded-full
+                      border
+                      border-green-500
+                      bg-white
+                      px-4
+                      py-2
+                      text-xs
+                      font-medium
+                      text-green-600
+                      transition
+                      hover:bg-green-50
+                    "
+                  >
+                    🏗️ Your services
+                  </button>
+
+                  <button
+                    onClick={() =>
+                      setMessage(
+                        "Hello, I would like to contact AIM ENTERPRISE."
+                      )
+                    }
+                    className="
+                      w-fit
+                      rounded-full
+                      border
+                      border-green-500
+                      bg-white
+                      px-4
+                      py-2
+                      text-xs
+                      font-medium
+                      text-green-600
+                      transition
+                      hover:bg-green-50
+                    "
+                  >
+                    📞 Contact your team
+                  </button>
+
+                </div>
+
+              </div>
+
+              {/* WhatsApp Input */}
+
+              <div className="border-t bg-[#f0f2f5] p-3">
+
+                <div className="flex items-center gap-2">
+
+                  <input
+                    type="text"
+                    value={message}
+                    onChange={(e) =>
+                      setMessage(e.target.value)
+                    }
+                    onKeyDown={handleKeyDown}
+                    placeholder="Type a message..."
+                    className="
+                      min-w-0
+                      flex-1
+                      rounded-full
+                      border
+                      border-gray-200
+                      bg-white
+                      px-4
+                      py-3
+                      text-sm
+                      outline-none
+                      transition
+                      focus:border-green-500
+                    "
+                  />
+
+                  <button
+                    onClick={() => openWhatsApp()}
+                    aria-label="Send WhatsApp message"
+                    className="
+                      flex
+                      h-11
+                      w-11
+                      shrink-0
+                      items-center
+                      justify-center
+                      rounded-full
+                      bg-green-500
+                      text-white
+                      shadow-md
+                      transition
+                      hover:scale-105
+                      hover:bg-green-600
+                    "
+                  >
+                    <FaPaperPlane className="text-sm" />
+                  </button>
+
+                </div>
+
+                <p className="mt-2 text-center text-[10px] text-gray-400">
+                  Messages will be sent through WhatsApp
+                </p>
+
+              </div>
+            </div>
+          )}
+
+          {/* =====================================================
               AI CHAT TAB
-          ================================================= */}
+          ===================================================== */}
 
           {activeTab === "chat" && (
             <>
-              {/* Messages */}
-
               <div className="h-[320px] space-y-3 overflow-y-auto bg-gray-50 p-4">
 
                 {messages.map((msg, index) => (
@@ -231,17 +530,22 @@ const FloatingContact = () => {
                         : "justify-start"
                     }`}
                   >
-
                     <div
-                      className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${
-                        msg.sender === "user"
-                          ? "rounded-br-none bg-orange-500 text-white"
-                          : "rounded-bl-none bg-white text-gray-700 shadow"
-                      }`}
+                      className={`
+                        max-w-[80%]
+                        rounded-2xl
+                        px-4
+                        py-3
+                        text-sm
+                        ${
+                          msg.sender === "user"
+                            ? "rounded-br-none bg-orange-500 text-white"
+                            : "rounded-bl-none bg-white text-gray-700 shadow"
+                        }
+                      `}
                     >
                       {msg.text}
                     </div>
-
                   </div>
                 ))}
 
@@ -255,7 +559,17 @@ const FloatingContact = () => {
                   onClick={() =>
                     setMessage("What services do you provide?")
                   }
-                  className="whitespace-nowrap rounded-full border px-3 py-1 text-xs text-gray-600 hover:border-orange-500 hover:text-orange-500"
+                  className="
+                    whitespace-nowrap
+                    rounded-full
+                    border
+                    px-3
+                    py-1
+                    text-xs
+                    text-gray-600
+                    hover:border-orange-500
+                    hover:text-orange-500
+                  "
                 >
                   Services
                 </button>
@@ -264,7 +578,17 @@ const FloatingContact = () => {
                   onClick={() =>
                     setMessage("I need a quotation")
                   }
-                  className="whitespace-nowrap rounded-full border px-3 py-1 text-xs text-gray-600 hover:border-orange-500 hover:text-orange-500"
+                  className="
+                    whitespace-nowrap
+                    rounded-full
+                    border
+                    px-3
+                    py-1
+                    text-xs
+                    text-gray-600
+                    hover:border-orange-500
+                    hover:text-orange-500
+                  "
                 >
                   Quotation
                 </button>
@@ -273,14 +597,24 @@ const FloatingContact = () => {
                   onClick={() =>
                     setMessage("How can I contact you?")
                   }
-                  className="whitespace-nowrap rounded-full border px-3 py-1 text-xs text-gray-600 hover:border-orange-500 hover:text-orange-500"
+                  className="
+                    whitespace-nowrap
+                    rounded-full
+                    border
+                    px-3
+                    py-1
+                    text-xs
+                    text-gray-600
+                    hover:border-orange-500
+                    hover:text-orange-500
+                  "
                 >
                   Contact
                 </button>
 
               </div>
 
-              {/* Input */}
+              {/* AI Input */}
 
               <div className="flex items-center gap-2 border-t bg-white p-3">
 
@@ -292,12 +626,33 @@ const FloatingContact = () => {
                   }
                   onKeyDown={handleKeyDown}
                   placeholder="Type your message..."
-                  className="flex-1 rounded-full border px-4 py-2 text-sm outline-none focus:border-orange-500"
+                  className="
+                    flex-1
+                    rounded-full
+                    border
+                    px-4
+                    py-2
+                    text-sm
+                    outline-none
+                    focus:border-orange-500
+                  "
                 />
 
                 <button
                   onClick={handleSend}
-                  className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 text-white transition hover:bg-orange-600"
+                  aria-label="Send message"
+                  className="
+                    flex
+                    h-10
+                    w-10
+                    items-center
+                    justify-center
+                    rounded-full
+                    bg-orange-500
+                    text-white
+                    transition
+                    hover:bg-orange-600
+                  "
                 >
                   <FaPaperPlane className="text-sm" />
                 </button>
@@ -305,64 +660,55 @@ const FloatingContact = () => {
               </div>
             </>
           )}
-
-          {/* =================================================
-              WHATSAPP TAB
-          ================================================= */}
-
-          {activeTab === "whatsapp" && (
-            <div className="flex h-[400px] flex-col items-center justify-center bg-gray-50 px-6 text-center">
-
-              <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-500 text-white shadow-lg">
-                <FaWhatsapp className="text-4xl" />
-              </div>
-
-              <h3 className="text-xl font-bold text-gray-800">
-                Chat on WhatsApp
-              </h3>
-
-              <p className="mt-2 max-w-[280px] text-sm leading-6 text-gray-500">
-                Have a project in mind? Contact the AIM
-                ENTERPRISE team directly through WhatsApp.
-              </p>
-
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 flex items-center gap-2 rounded-full bg-green-500 px-6 py-3 font-semibold text-white shadow-md transition hover:scale-105 hover:bg-green-600"
-              >
-                <FaWhatsapp className="text-xl" />
-                Start WhatsApp Chat
-              </a>
-
-              <p className="mt-4 text-xs text-gray-400">
-                We will respond as soon as possible.
-              </p>
-
-            </div>
-          )}
-
         </div>
       )}
 
-      {/* =================================================
-          FLOATING BUTTON
-      ================================================= */}
+{/* =====================================================
+    FLOATING AI CHAT BUTTON
+===================================================== */}
 
-      {!isOpen && (
-        <button
-          onClick={() => setIsOpen(true)}
-          aria-label="Open contact"
-          className="fixed bottom-6 right-6 z-[90] flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-white shadow-xl transition-all duration-300 hover:scale-110 hover:bg-orange-600"
-        >
-          <FaComments className="text-2xl" />
+{!isOpen && (
+  <div className="fixed bottom-6 right-6 z-[90]">
+    <button
+      onClick={() => openContactPopup("chat")}
+      aria-label="Open AI Chat"
+      className="
+        relative
+        flex
+        h-16
+        w-16
+        items-center
+        justify-center
+        rounded-full
+        bg-orange-500
+        text-white
+        shadow-xl
+        transition-all
+        duration-300
+        hover:scale-110
+        hover:bg-orange-600
+      "
+    >
+      <FaComments className="text-2xl" />
 
-          {/* Notification Dot */}
+      {/* Notification Dot */}
+      <span
+        className="
+          absolute
+          right-0
+          top-0
+          h-4
+          w-4
+          rounded-full
+          border-2
+          border-white
+          bg-green-500
+        "
+      />
+    </button>
+  </div>
+)}
 
-          <span className="absolute right-0 top-0 h-4 w-4 rounded-full border-2 border-white bg-green-500"></span>
-        </button>
-      )}
     </>
   );
 };

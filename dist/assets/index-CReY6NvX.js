@@ -18,10 +18,15 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
                     flex\r
                     justify-center\r
                     gap-3\r
-                    opacity-0\r
-                    transition\r
-                    duration-300\r
-                    group-hover:opacity-100\r
+\r
+                    /* Mobile: Always visible */\r
+                    opacity-100\r
+\r
+                    /* Desktop: Show on hover */\r
+                    lg:opacity-0\r
+                    lg:transition\r
+                    lg:duration-300\r
+                    lg:group-hover:opacity-100\r
                   `,children:[n.linkedin!==`#`&&(0,M.jsx)(`a`,{href:n.linkedin,target:`_blank`,rel:`noopener noreferrer`,className:`\r
                         flex\r
                         h-11\r
@@ -64,4 +69,219 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
                       duration-300\r
                       hover:scale-110\r
                       hover:bg-green-600\r
-                    `,"aria-label":`WhatsApp - ${n.name}`,title:`WhatsApp`,children:(0,M.jsx)(pa,{size:20})})]})]}),(0,M.jsxs)(`div`,{className:`p-6 text-center`,children:[(0,M.jsx)(`h3`,{className:`text-xl font-bold text-gray-900`,children:n.name}),(0,M.jsx)(`p`,{className:`mt-2 font-medium text-blue-500`,children:n.designation})]})]},n.id))})]})})},Wa=[{id:1,icon:(0,M.jsx)(Aa,{}),title:`Quality Materials`,description:`We use only premium-quality materials to ensure durability and long-lasting performance.`},{id:2,icon:(0,M.jsx)(Sa,{}),title:`Expert Engineers`,description:`Our experienced professionals deliver every project with precision and attention to detail.`},{id:3,icon:(0,M.jsx)(ga,{}),title:`Safety First`,description:`Strict safety standards are followed throughout every stage of construction.`},{id:4,icon:(0,M.jsx)(Da,{}),title:`On-Time Delivery`,description:`We complete projects on schedule without compromising quality or craftsmanship.`}],Ga=()=>(0,M.jsx)(`section`,{className:`bg-white py-20 lg:py-28`,children:(0,M.jsxs)(`div`,{className:`mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8`,children:[(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`span`,{className:`font-semibold uppercase tracking-[0.2em] text-blue-500`,children:`Why Choose Us`}),(0,M.jsx)(`p`,{className:`mt-6 text-lg leading-8 text-gray-600`,children:`From planning to completion, we deliver reliable construction services with innovation, quality, and unmatched customer support. Our team is committed to turning your vision into reality.`}),(0,M.jsx)(`button`,{className:`mt-10 rounded-lg bg-orange-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600`,children:`Discover More`})]}),(0,M.jsx)(`div`,{className:`grid gap-6 sm:grid-cols-2`,children:Wa.map(e=>(0,M.jsxs)(`div`,{className:`rounded-2xl border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-orange-500 hover:shadow-xl`,children:[(0,M.jsx)(`div`,{className:`mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-orange-100 text-3xl text-blue-500`,children:e.icon}),(0,M.jsx)(`h3`,{className:`text-xl font-bold text-gray-900`,children:e.title}),(0,M.jsx)(`p`,{className:`mt-3 leading-7 text-gray-600`,children:e.description})]},e.id))})]})}),Ka=()=>{let[e,t]=(0,_.useState)(!1),[n,r]=(0,_.useState)(`chat`),[i,a]=(0,_.useState)(``),[o,s]=(0,_.useState)([{sender:`bot`,text:`Hello! 👋 Welcome to AIM ENTERPRISE. How can we help you today?`}]),c=e=>{let t=e.toLowerCase();return t.includes(`hello`)||t.includes(`hi`)||t.includes(`hey`)?`Hello! 👋 Welcome to AIM ENTERPRISE. How can I help you today?`:t.includes(`service`)||t.includes(`services`)?`AIM ENTERPRISE provides Building Construction, Road & Bridge Construction, Renovation, Interior Design, Maintenance, Project Planning, and Supply Services.`:t.includes(`project`)||t.includes(`projects`)?`AIM ENTERPRISE works on residential, commercial, industrial, infrastructure, and government projects.`:t.includes(`quotation`)||t.includes(`quote`)||t.includes(`price`)||t.includes(`cost`)?`For a quotation, please share your project requirements with our team. You can also contact us directly through WhatsApp.`:t.includes(`supplier`)||t.includes(`supply`)?`AIM ENTERPRISE provides various supply services, including IT, construction, medical, and other materials.`:t.includes(`contact`)||t.includes(`phone`)||t.includes(`number`)?`You can contact AIM ENTERPRISE through the Contact section of our website or directly through WhatsApp.`:t.includes(`location`)||t.includes(`address`)?`Please check our Contact section for our latest office location and contact information.`:`Thank you for contacting AIM ENTERPRISE. For detailed information about your requirements, please contact our team through WhatsApp.`},l=()=>{if(!i.trim())return;let e={sender:`user`,text:i};s(t=>[...t,e]);let t=c(i);setTimeout(()=>{s(e=>[...e,{sender:`bot`,text:t}])},500),a(``)};return(0,M.jsxs)(M.Fragment,{children:[e&&(0,M.jsxs)(`div`,{className:`fixed bottom-6 right-6 z-[100] w-[calc(100%-32px)] max-w-[380px] overflow-hidden rounded-2xl bg-white shadow-2xl`,children:[(0,M.jsxs)(`div`,{className:`flex items-center justify-between bg-orange-500 px-5 py-4 text-white`,children:[(0,M.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,M.jsx)(`div`,{className:`flex h-10 w-10 items-center justify-center rounded-full bg-white text-orange-500`,children:(0,M.jsx)(_a,{})}),(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`h3`,{className:`font-bold`,children:`AIM ENTERPRISE`}),(0,M.jsx)(`p`,{className:`text-xs text-orange-100`,children:`Customer Support`})]})]}),(0,M.jsx)(`button`,{onClick:()=>t(!1),className:`rounded-full p-2 transition hover:bg-orange-600`,children:(0,M.jsx)(ha,{})})]}),(0,M.jsxs)(`div`,{className:`flex border-b bg-white`,children:[(0,M.jsxs)(`button`,{onClick:()=>r(`chat`),className:`flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold transition ${n===`chat`?`border-b-2 border-orange-500 text-orange-500`:`text-gray-500 hover:text-orange-500`}`,children:[(0,M.jsx)(Ea,{}),`AI Chat`]}),(0,M.jsxs)(`button`,{onClick:()=>r(`whatsapp`),className:`flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold transition ${n===`whatsapp`?`border-b-2 border-green-500 text-green-500`:`text-gray-500 hover:text-green-500`}`,children:[(0,M.jsx)(pa,{className:`text-lg`}),`WhatsApp`]})]}),n===`chat`&&(0,M.jsxs)(M.Fragment,{children:[(0,M.jsx)(`div`,{className:`h-[320px] space-y-3 overflow-y-auto bg-gray-50 p-4`,children:o.map((e,t)=>(0,M.jsx)(`div`,{className:`flex ${e.sender===`user`?`justify-end`:`justify-start`}`,children:(0,M.jsx)(`div`,{className:`max-w-[80%] rounded-2xl px-4 py-3 text-sm ${e.sender===`user`?`rounded-br-none bg-orange-500 text-white`:`rounded-bl-none bg-white text-gray-700 shadow`}`,children:e.text})},t))}),(0,M.jsxs)(`div`,{className:`flex gap-2 overflow-x-auto border-t bg-white px-3 py-2`,children:[(0,M.jsx)(`button`,{onClick:()=>a(`What services do you provide?`),className:`whitespace-nowrap rounded-full border px-3 py-1 text-xs text-gray-600 hover:border-orange-500 hover:text-orange-500`,children:`Services`}),(0,M.jsx)(`button`,{onClick:()=>a(`I need a quotation`),className:`whitespace-nowrap rounded-full border px-3 py-1 text-xs text-gray-600 hover:border-orange-500 hover:text-orange-500`,children:`Quotation`}),(0,M.jsx)(`button`,{onClick:()=>a(`How can I contact you?`),className:`whitespace-nowrap rounded-full border px-3 py-1 text-xs text-gray-600 hover:border-orange-500 hover:text-orange-500`,children:`Contact`})]}),(0,M.jsxs)(`div`,{className:`flex items-center gap-2 border-t bg-white p-3`,children:[(0,M.jsx)(`input`,{type:`text`,value:i,onChange:e=>a(e.target.value),onKeyDown:e=>{e.key===`Enter`&&l()},placeholder:`Type your message...`,className:`flex-1 rounded-full border px-4 py-2 text-sm outline-none focus:border-orange-500`}),(0,M.jsx)(`button`,{onClick:l,className:`flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 text-white transition hover:bg-orange-600`,children:(0,M.jsx)(ya,{className:`text-sm`})})]})]}),n===`whatsapp`&&(0,M.jsxs)(`div`,{className:`flex h-[400px] flex-col items-center justify-center bg-gray-50 px-6 text-center`,children:[(0,M.jsx)(`div`,{className:`mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-500 text-white shadow-lg`,children:(0,M.jsx)(pa,{className:`text-4xl`})}),(0,M.jsx)(`h3`,{className:`text-xl font-bold text-gray-800`,children:`Chat on WhatsApp`}),(0,M.jsx)(`p`,{className:`mt-2 max-w-[280px] text-sm leading-6 text-gray-500`,children:`Have a project in mind? Contact the AIM ENTERPRISE team directly through WhatsApp.`}),(0,M.jsxs)(`a`,{href:`https://wa.me/8801685866059?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20AIM%20ENTERPRISE.`,target:`_blank`,rel:`noopener noreferrer`,className:`mt-6 flex items-center gap-2 rounded-full bg-green-500 px-6 py-3 font-semibold text-white shadow-md transition hover:scale-105 hover:bg-green-600`,children:[(0,M.jsx)(pa,{className:`text-xl`}),`Start WhatsApp Chat`]}),(0,M.jsx)(`p`,{className:`mt-4 text-xs text-gray-400`,children:`We will respond as soon as possible.`})]})]}),!e&&(0,M.jsxs)(`button`,{onClick:()=>t(!0),"aria-label":`Open contact`,className:`fixed bottom-6 right-6 z-[90] flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 text-white shadow-xl transition-all duration-300 hover:scale-110 hover:bg-orange-600`,children:[(0,M.jsx)(Ea,{className:`text-2xl`}),(0,M.jsx)(`span`,{className:`absolute right-0 top-0 h-4 w-4 rounded-full border-2 border-white bg-green-500`})]})]})},qa=Yi([{path:`/`,element:(0,M.jsx)(fa,{}),children:[{index:!0,element:(0,M.jsx)(()=>(0,M.jsxs)(`div`,{className:`mx-auto max-w-7xl px-5 py-16`,children:[(0,M.jsx)(Fa,{}),(0,M.jsx)(Na,{}),(0,M.jsx)(Va,{}),(0,M.jsx)(Ga,{}),(0,M.jsx)(za,{}),(0,M.jsx)(La,{}),(0,M.jsx)(Ua,{}),(0,M.jsx)(Pa,{}),(0,M.jsx)(Ka,{})]}),{})}]}]);(0,v.createRoot)(document.getElementById(`root`)).render((0,M.jsx)(_.StrictMode,{children:(0,M.jsx)(ua,{router:qa})}));
+                    `,"aria-label":`WhatsApp - ${n.name}`,title:`WhatsApp`,children:(0,M.jsx)(pa,{size:20})})]})]}),(0,M.jsxs)(`div`,{className:`p-6 text-center`,children:[(0,M.jsx)(`h3`,{className:`text-xl font-bold text-gray-900`,children:n.name}),(0,M.jsx)(`p`,{className:`mt-2 font-medium text-blue-500`,children:n.designation})]})]},n.id))})]})})},Wa=[{id:1,icon:(0,M.jsx)(Aa,{}),title:`Quality Materials`,description:`We use only premium-quality materials to ensure durability and long-lasting performance.`},{id:2,icon:(0,M.jsx)(Sa,{}),title:`Expert Engineers`,description:`Our experienced professionals deliver every project with precision and attention to detail.`},{id:3,icon:(0,M.jsx)(ga,{}),title:`Safety First`,description:`Strict safety standards are followed throughout every stage of construction.`},{id:4,icon:(0,M.jsx)(Da,{}),title:`On-Time Delivery`,description:`We complete projects on schedule without compromising quality or craftsmanship.`}],Ga=()=>(0,M.jsx)(`section`,{className:`bg-white py-20 lg:py-28`,children:(0,M.jsxs)(`div`,{className:`mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-2 lg:px-8`,children:[(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`span`,{className:`font-semibold uppercase tracking-[0.2em] text-blue-500`,children:`Why Choose Us`}),(0,M.jsx)(`p`,{className:`mt-6 text-lg leading-8 text-gray-600`,children:`From planning to completion, we deliver reliable construction services with innovation, quality, and unmatched customer support. Our team is committed to turning your vision into reality.`}),(0,M.jsx)(`button`,{className:`mt-10 rounded-lg bg-orange-500 px-8 py-4 font-semibold text-white transition hover:bg-orange-600`,children:`Discover More`})]}),(0,M.jsx)(`div`,{className:`grid gap-6 sm:grid-cols-2`,children:Wa.map(e=>(0,M.jsxs)(`div`,{className:`rounded-2xl border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-2 hover:border-orange-500 hover:shadow-xl`,children:[(0,M.jsx)(`div`,{className:`mb-5 flex h-16 w-16 items-center justify-center rounded-xl bg-orange-100 text-3xl text-blue-500`,children:e.icon}),(0,M.jsx)(`h3`,{className:`text-xl font-bold text-gray-900`,children:e.title}),(0,M.jsx)(`p`,{className:`mt-3 leading-7 text-gray-600`,children:e.description})]},e.id))})]})}),Ka=()=>{let[e,t]=(0,_.useState)(!1),[n,r]=(0,_.useState)(`whatsapp`),[i,a]=(0,_.useState)(``),o=(e=i)=>{let t=e.trim()||`Hello, I would like to know more about AIM ENTERPRISE.`,n=`https://wa.me/8801685866059?text=${encodeURIComponent(t)}`;window.location.href=n},[s,c]=(0,_.useState)([{sender:`bot`,text:`Hello! 👋 Welcome to AIM ENTERPRISE. How can we help you today?`}]),l=e=>{let t=e.toLowerCase();return t.includes(`hello`)||t.includes(`hi`)||t.includes(`hey`)?`Hello! 👋 Welcome to AIM ENTERPRISE. How can I help you today?`:t.includes(`service`)||t.includes(`services`)?`AIM ENTERPRISE provides Building Construction, Road & Bridge Construction, Renovation, Interior Design, Maintenance, Project Planning, and Supply Services.`:t.includes(`project`)||t.includes(`projects`)?`AIM ENTERPRISE works on residential, commercial, industrial, infrastructure, and government projects.`:t.includes(`quotation`)||t.includes(`quote`)||t.includes(`price`)||t.includes(`cost`)?`For a quotation, please share your project requirements with our team. You can contact us directly through WhatsApp.`:t.includes(`supplier`)||t.includes(`supply`)?`AIM ENTERPRISE provides various supply services, including IT, construction, medical, and other materials.`:t.includes(`contact`)||t.includes(`phone`)||t.includes(`number`)?`You can contact AIM ENTERPRISE through the Contact section of our website or directly through WhatsApp.`:t.includes(`location`)||t.includes(`address`)?`Please check our Contact section for our latest office location and contact information.`:`Thank you for contacting AIM ENTERPRISE. For detailed information about your requirements, please contact our team through WhatsApp.`},u=()=>{if(!i.trim())return;let e={sender:`user`,text:i};c(t=>[...t,e]);let t=l(i);setTimeout(()=>{c(e=>[...e,{sender:`bot`,text:t}])},500),a(``)},d=e=>{e.key===`Enter`&&(e.preventDefault(),n===`chat`?u():o())},f=e=>{r(e),t(!0)};return(0,M.jsxs)(M.Fragment,{children:[e&&(0,M.jsxs)(`div`,{className:`\r
+            fixed\r
+            bottom-5\r
+            right-5\r
+            z-[100]\r
+            w-[calc(100%-40px)]\r
+            max-w-[390px]\r
+            overflow-hidden\r
+            rounded-2xl\r
+            bg-white\r
+            shadow-2xl\r
+            ring-1\r
+            ring-black/5\r
+          `,children:[(0,M.jsxs)(`div`,{className:`flex items-center justify-between bg-orange-500 px-5 py-4 text-white`,children:[(0,M.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,M.jsx)(`div`,{className:`\r
+                  flex\r
+                  h-11\r
+                  w-11\r
+                  items-center\r
+                  justify-center\r
+                  rounded-full\r
+                  bg-white\r
+                  text-orange-500\r
+                  shadow\r
+                `,children:n===`whatsapp`?(0,M.jsx)(pa,{className:`text-2xl text-green-500`}):(0,M.jsx)(_a,{className:`text-xl`})}),(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`h3`,{className:`font-bold`,children:`AIM ENTERPRISE`}),(0,M.jsx)(`p`,{className:`text-xs text-orange-100`,children:n===`whatsapp`?`WhatsApp Support`:`Customer Support`})]})]}),(0,M.jsx)(`button`,{onClick:()=>t(!1),"aria-label":`Close contact`,className:`\r
+                rounded-full\r
+                p-2\r
+                transition\r
+                hover:bg-orange-600\r
+              `,children:(0,M.jsx)(ha,{})})]}),(0,M.jsxs)(`div`,{className:`flex border-b bg-white`,children:[(0,M.jsxs)(`button`,{onClick:()=>r(`chat`),className:`
+                flex
+                flex-1
+                items-center
+                justify-center
+                gap-2
+                py-3
+                text-sm
+                font-semibold
+                transition
+                ${n===`chat`?`border-b-2 border-orange-500 text-orange-500`:`text-gray-500 hover:text-orange-500`}
+              `,children:[(0,M.jsx)(Ea,{}),`AI Chat`]}),(0,M.jsxs)(`button`,{onClick:()=>r(`whatsapp`),className:`
+                flex
+                flex-1
+                items-center
+                justify-center
+                gap-2
+                py-3
+                text-sm
+                font-semibold
+                transition
+                ${n===`whatsapp`?`border-b-2 border-green-500 text-green-500`:`text-gray-500 hover:text-green-500`}
+              `,children:[(0,M.jsx)(pa,{className:`text-lg`}),`WhatsApp`]})]}),n===`whatsapp`&&(0,M.jsxs)(`div`,{className:`bg-[#efeae2]`,children:[(0,M.jsxs)(`div`,{className:`flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white`,children:[(0,M.jsx)(`div`,{className:`flex h-10 w-10 items-center justify-center rounded-full bg-white`,children:(0,M.jsx)(pa,{className:`text-xl text-green-600`})}),(0,M.jsxs)(`div`,{children:[(0,M.jsx)(`p`,{className:`text-sm font-semibold`,children:`AIM ENTERPRISE`}),(0,M.jsx)(`p`,{className:`text-xs text-green-100`,children:`Typically replies instantly`})]})]}),(0,M.jsxs)(`div`,{className:`\r
+                  relative\r
+                  h-[320px]\r
+                  overflow-y-auto\r
+                  px-4\r
+                  py-5\r
+                `,children:[(0,M.jsx)(`div`,{className:`mb-5 flex justify-center`,children:(0,M.jsx)(`span`,{className:`rounded-md bg-white/80 px-3 py-1 text-[10px] text-gray-500 shadow-sm`,children:`TODAY`})}),(0,M.jsx)(`div`,{className:`mb-4 flex justify-start`,children:(0,M.jsxs)(`div`,{className:`\r
+                      relative\r
+                      max-w-[82%]\r
+                      rounded-lg\r
+                      rounded-tl-none\r
+                      bg-white\r
+                      px-4\r
+                      py-3\r
+                      text-sm\r
+                      text-gray-700\r
+                      shadow-sm\r
+                    `,children:[(0,M.jsx)(`p`,{children:`Hello! 👋`}),(0,M.jsxs)(`p`,{className:`mt-1`,children:[`Welcome to `,(0,M.jsx)(`b`,{children:`AIM ENTERPRISE`}),`.`]}),(0,M.jsx)(`p`,{className:`mt-1`,children:`How can we help you today?`}),(0,M.jsx)(`div`,{className:`mt-1 text-right text-[10px] text-gray-400`,children:`Now`})]})}),(0,M.jsxs)(`div`,{className:`mt-5 flex flex-col gap-2`,children:[(0,M.jsx)(`button`,{onClick:()=>a(`Hello, I need a quotation from AIM ENTERPRISE.`),className:`\r
+                      w-fit\r
+                      rounded-full\r
+                      border\r
+                      border-green-500\r
+                      bg-white\r
+                      px-4\r
+                      py-2\r
+                      text-xs\r
+                      font-medium\r
+                      text-green-600\r
+                      transition\r
+                      hover:bg-green-50\r
+                    `,children:`📋 I need a quotation`}),(0,M.jsx)(`button`,{onClick:()=>a(`Hello, I would like to know about your services.`),className:`\r
+                      w-fit\r
+                      rounded-full\r
+                      border\r
+                      border-green-500\r
+                      bg-white\r
+                      px-4\r
+                      py-2\r
+                      text-xs\r
+                      font-medium\r
+                      text-green-600\r
+                      transition\r
+                      hover:bg-green-50\r
+                    `,children:`🏗️ Your services`}),(0,M.jsx)(`button`,{onClick:()=>a(`Hello, I would like to contact AIM ENTERPRISE.`),className:`\r
+                      w-fit\r
+                      rounded-full\r
+                      border\r
+                      border-green-500\r
+                      bg-white\r
+                      px-4\r
+                      py-2\r
+                      text-xs\r
+                      font-medium\r
+                      text-green-600\r
+                      transition\r
+                      hover:bg-green-50\r
+                    `,children:`📞 Contact your team`})]})]}),(0,M.jsxs)(`div`,{className:`border-t bg-[#f0f2f5] p-3`,children:[(0,M.jsxs)(`div`,{className:`flex items-center gap-2`,children:[(0,M.jsx)(`input`,{type:`text`,value:i,onChange:e=>a(e.target.value),onKeyDown:d,placeholder:`Type a message...`,className:`\r
+                      min-w-0\r
+                      flex-1\r
+                      rounded-full\r
+                      border\r
+                      border-gray-200\r
+                      bg-white\r
+                      px-4\r
+                      py-3\r
+                      text-sm\r
+                      outline-none\r
+                      transition\r
+                      focus:border-green-500\r
+                    `}),(0,M.jsx)(`button`,{onClick:()=>o(),"aria-label":`Send WhatsApp message`,className:`\r
+                      flex\r
+                      h-11\r
+                      w-11\r
+                      shrink-0\r
+                      items-center\r
+                      justify-center\r
+                      rounded-full\r
+                      bg-green-500\r
+                      text-white\r
+                      shadow-md\r
+                      transition\r
+                      hover:scale-105\r
+                      hover:bg-green-600\r
+                    `,children:(0,M.jsx)(ya,{className:`text-sm`})})]}),(0,M.jsx)(`p`,{className:`mt-2 text-center text-[10px] text-gray-400`,children:`Messages will be sent through WhatsApp`})]})]}),n===`chat`&&(0,M.jsxs)(M.Fragment,{children:[(0,M.jsx)(`div`,{className:`h-[320px] space-y-3 overflow-y-auto bg-gray-50 p-4`,children:s.map((e,t)=>(0,M.jsx)(`div`,{className:`flex ${e.sender===`user`?`justify-end`:`justify-start`}`,children:(0,M.jsx)(`div`,{className:`
+                        max-w-[80%]
+                        rounded-2xl
+                        px-4
+                        py-3
+                        text-sm
+                        ${e.sender===`user`?`rounded-br-none bg-orange-500 text-white`:`rounded-bl-none bg-white text-gray-700 shadow`}
+                      `,children:e.text})},t))}),(0,M.jsxs)(`div`,{className:`flex gap-2 overflow-x-auto border-t bg-white px-3 py-2`,children:[(0,M.jsx)(`button`,{onClick:()=>a(`What services do you provide?`),className:`\r
+                    whitespace-nowrap\r
+                    rounded-full\r
+                    border\r
+                    px-3\r
+                    py-1\r
+                    text-xs\r
+                    text-gray-600\r
+                    hover:border-orange-500\r
+                    hover:text-orange-500\r
+                  `,children:`Services`}),(0,M.jsx)(`button`,{onClick:()=>a(`I need a quotation`),className:`\r
+                    whitespace-nowrap\r
+                    rounded-full\r
+                    border\r
+                    px-3\r
+                    py-1\r
+                    text-xs\r
+                    text-gray-600\r
+                    hover:border-orange-500\r
+                    hover:text-orange-500\r
+                  `,children:`Quotation`}),(0,M.jsx)(`button`,{onClick:()=>a(`How can I contact you?`),className:`\r
+                    whitespace-nowrap\r
+                    rounded-full\r
+                    border\r
+                    px-3\r
+                    py-1\r
+                    text-xs\r
+                    text-gray-600\r
+                    hover:border-orange-500\r
+                    hover:text-orange-500\r
+                  `,children:`Contact`})]}),(0,M.jsxs)(`div`,{className:`flex items-center gap-2 border-t bg-white p-3`,children:[(0,M.jsx)(`input`,{type:`text`,value:i,onChange:e=>a(e.target.value),onKeyDown:d,placeholder:`Type your message...`,className:`\r
+                    flex-1\r
+                    rounded-full\r
+                    border\r
+                    px-4\r
+                    py-2\r
+                    text-sm\r
+                    outline-none\r
+                    focus:border-orange-500\r
+                  `}),(0,M.jsx)(`button`,{onClick:u,"aria-label":`Send message`,className:`\r
+                    flex\r
+                    h-10\r
+                    w-10\r
+                    items-center\r
+                    justify-center\r
+                    rounded-full\r
+                    bg-orange-500\r
+                    text-white\r
+                    transition\r
+                    hover:bg-orange-600\r
+                  `,children:(0,M.jsx)(ya,{className:`text-sm`})})]})]})]}),!e&&(0,M.jsx)(`div`,{className:`fixed bottom-6 right-6 z-[90]`,children:(0,M.jsxs)(`button`,{onClick:()=>f(`chat`),"aria-label":`Open AI Chat`,className:`\r
+        relative\r
+        flex\r
+        h-16\r
+        w-16\r
+        items-center\r
+        justify-center\r
+        rounded-full\r
+        bg-orange-500\r
+        text-white\r
+        shadow-xl\r
+        transition-all\r
+        duration-300\r
+        hover:scale-110\r
+        hover:bg-orange-600\r
+      `,children:[(0,M.jsx)(Ea,{className:`text-2xl`}),(0,M.jsx)(`span`,{className:`\r
+          absolute\r
+          right-0\r
+          top-0\r
+          h-4\r
+          w-4\r
+          rounded-full\r
+          border-2\r
+          border-white\r
+          bg-green-500\r
+        `})]})})]})},qa=Yi([{path:`/`,element:(0,M.jsx)(fa,{}),children:[{index:!0,element:(0,M.jsx)(()=>(0,M.jsxs)(`div`,{className:`mx-auto max-w-7xl px-5 py-16`,children:[(0,M.jsx)(Fa,{}),(0,M.jsx)(Na,{}),(0,M.jsx)(Va,{}),(0,M.jsx)(Ga,{}),(0,M.jsx)(za,{}),(0,M.jsx)(La,{}),(0,M.jsx)(Ua,{}),(0,M.jsx)(Pa,{}),(0,M.jsx)(Ka,{})]}),{})}]}]);(0,v.createRoot)(document.getElementById(`root`)).render((0,M.jsx)(_.StrictMode,{children:(0,M.jsx)(ua,{router:qa})}));

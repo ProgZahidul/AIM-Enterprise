@@ -61,14 +61,12 @@ const Team = () => {
   // WhatsApp URL
   const getWhatsAppLink = (phone) => {
     const cleanPhone = phone.replace(/\D/g, "");
-
     return `https://wa.me/${cleanPhone}`;
   };
 
   return (
     <section id="team" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-
         {/* =========================
             SECTION HEADING
         ========================== */}
@@ -99,7 +97,6 @@ const Team = () => {
               key={member.id}
               className="group overflow-hidden rounded-2xl bg-white shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl"
             >
-
               {/* =========================
                   IMAGE
               ========================== */}
@@ -123,13 +120,17 @@ const Team = () => {
                     flex
                     justify-center
                     gap-3
-                    opacity-0
-                    transition
-                    duration-300
-                    group-hover:opacity-100
+
+                    /* Mobile: Always visible */
+                    opacity-100
+
+                    /* Desktop: Show on hover */
+                    lg:opacity-0
+                    lg:transition
+                    lg:duration-300
+                    lg:group-hover:opacity-100
                   "
                 >
-
                   {/* LinkedIn */}
                   {member.linkedin !== "#" && (
                     <a
@@ -209,7 +210,6 @@ const Team = () => {
                   >
                     <FaWhatsapp size={20} />
                   </a>
-
                 </div>
               </div>
 
@@ -217,7 +217,6 @@ const Team = () => {
                   MEMBER INFORMATION
               ========================== */}
               <div className="p-6 text-center">
-
                 <h3 className="text-xl font-bold text-gray-900">
                   {member.name}
                 </h3>
@@ -225,12 +224,10 @@ const Team = () => {
                 <p className="mt-2 font-medium text-blue-500">
                   {member.designation}
                 </p>
-
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );
