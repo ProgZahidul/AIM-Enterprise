@@ -313,9 +313,9 @@ const FloatingContact = () => {
                     AIM ENTERPRISE
                   </p>
 
-                  <p className="text-xs text-green-100">
+                  {/* <p className="text-xs text-green-100">
                     Typically replies instantly
-                  </p>
+                  </p> */}
                 </div>
 
               </div>

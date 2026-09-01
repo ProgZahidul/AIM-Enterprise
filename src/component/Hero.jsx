@@ -1,16 +1,27 @@
 import { FaArrowRight } from "react-icons/fa";
+import heroImage from "../assets/Hero.webp";
 
 const Hero = () => {
   return (
     <section className="relative min-h-[calc(100vh-80px)]">
       {/* Background Image */}
-      <div
+      {/* <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage:
             "url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1920&auto=format&fit=crop')",
         }}
-      />
+      /> */}
+
+
+
+      <div
+  className="absolute inset-0 bg-cover bg-center"
+  style={{
+    backgroundImage: `url(${heroImage})`,
+  }}
+></div>
+
 
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-black/65" />
