@@ -1,5 +1,5 @@
 import { FaArrowRight } from "react-icons/fa";
-import heroImage from "../assets/Hero.webp";
+import heroImage from "../assets/AIM-Hero.svg";
 
 const Hero = () => {
   return (

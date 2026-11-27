@@ -8,6 +8,7 @@ import Services from "../component/Services";
 import Team from "../component/Team";
 import WhyChooseUs from "../component/WhyChoose";
 import FloatingContact from "../component/FloatingContact";
+import Clients from "../component/Clients";
 
 const Home = () => {
   return (
@@ -19,8 +20,9 @@ const Home = () => {
 
       {/* <Testimonials /> */}
 
-      <Projects />
-      <OngoingProjects />
+      {/* <Projects />
+      <OngoingProjects /> */}
+      <Clients />
       <Team />
       <Contact />
 

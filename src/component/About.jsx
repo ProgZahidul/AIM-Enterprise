@@ -1,5 +1,5 @@
 import { FaCheckCircle } from "react-icons/fa";
-import AboutImage from "../assets/About.webp";
+import AboutImage from "../assets/AIM-About.svg";
 
 const features = [
   "Experienced & Professional Team",
